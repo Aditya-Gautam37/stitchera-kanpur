@@ -1,0 +1,10 @@
+node_modules
+dist
+.claude
+.vercel
+.env*
+supabase
+coverage
+src/**/*.test.*
+src/**/__tests__
+*.log

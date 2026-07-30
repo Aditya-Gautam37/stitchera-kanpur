@@ -1,0 +1,38 @@
+.booking-progress{
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 28px; overflow-x: auto; padding-bottom: 2px;
+}
+.bp-step{
+  display: flex; align-items: center; flex: 1 1 0; min-width: 0;
+  position: relative;
+}
+.bp-dot{
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  background: var(--ivory); border: 1.5px solid var(--gray-300); color: var(--gray-500);
+  transition: background var(--motion-fast) ease, border-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+/* Only the active step ever renders a .bp-label (see BookingProgress.tsx),
+   so this can just always be styled as "the current step name" rather than
+   needing a separate .active variant. */
+.bp-label{
+  font-size: 12px; font-weight: 700; color: var(--charcoal); white-space: nowrap;
+  margin-left: 8px; margin-right: 4px;
+}
+.bp-line{
+  position: relative; flex: 1 1 12px; height: 1.5px; background: var(--gray-300);
+  min-width: 8px; overflow: hidden; margin: 0 6px;
+}
+.bp-line-fill{
+  position: absolute; inset: 0; background: var(--ok);
+  transform-origin: left; will-change: transform;
+}
+.bp-step.done .bp-dot{ background: var(--ok); border-color: var(--ok); color: #fff; }
+.bp-step.active .bp-dot{ background: var(--gold-light); border-color: var(--gold-light); color: var(--charcoal); }
+
+@media (max-width: 640px){
+  .bp-dot{ width: 20px; height: 20px; font-size: 10px; }
+  .bp-label{ font-size: 11.5px; margin-left: 6px; }
+  .bp-line{ margin: 0 4px; }
+}
